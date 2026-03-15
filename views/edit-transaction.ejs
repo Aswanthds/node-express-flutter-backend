@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include('partials/head') %>
+        <title>Edit Transaction</title>
+        <style>
+            body {
+                background-color: #f4f7f6;
+            }
+
+            .login-container {
+                max-width: 400px;
+                margin-top: 100px;
+            }
+
+            .card {
+                border-radius: 15px;
+                border: none;
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            }
+        </style>
+</head>
+
+
+
+<body>
+
+
+    <div class="container login-container">
+        <div class="card p-4">
+            <h2 class="text-center mb-4">Edit Transaction</h2>
+            <form action="/edit-transaction/<%= transaction.id %>" method="POST">
+                <div class="mb-3">
+                    <label for="username" class="form-label">Username</label>
+                    <input type="text" class="form-control" id="username" name="username" value="<%= user %>" readonly>
+                </div>
+                <div class="mb-3">
+                    <label for="product" class="form-label">Product Name</label>
+                    <input type="text" class="form-control" id="product" name="product"
+                        value="<%= transaction.product %>" required>
+                </div>
+                <div class="mb-3">
+                    <label for="status" class="form-label">Status</label>
+                    <select class="form-select" id="status" name="status" required>
+                        <option value="" disabled>Select Status</option>
+                        <option value="completed" <%=transaction.status==='completed' ? 'selected' : '' %>>Completed
+                        </option>
+                        <option value="pending" <%=transaction.status==='pending' ? 'selected' : '' %>>Pending</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label for="amount" class="form-label">Amount</label>
+                    <div class="input-group">
+                        <span class="input-group-text">₹</span>
+                        <input type="number" class="form-control" id="amount" name="amount"
+                            value="<%= transaction.amount %>" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Update Transaction</button>
+            </form>
+        </div>
+    </div>
+
+
+</body>
+
+</html>
